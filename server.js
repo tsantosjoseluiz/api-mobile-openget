@@ -73,7 +73,7 @@ app.use("/api", funcionariosRouter);
 app.use("/api", plataformasRouter);
 
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 8006;
 app.listen(PORT, () => {
     console.log(`Servidor rodando na porta ${PORT}`);
 });
