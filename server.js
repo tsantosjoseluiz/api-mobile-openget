@@ -18,13 +18,13 @@ const pool = new Pool({
 const app = express();
 app.use(express.json());
 
-//app.use(cors()); // Aceita requisições de qualquer origem
+app.use(cors()); // Aceita requisições de qualquer origem
 
 
-app.use(cors({
-    origin: process.env.URL_FRONTEND,
-    methods: ['GET', 'POST', 'PUT', 'DELETE']
-}));
+// app.use(cors({
+//     origin: process.env.URL_FRONTEND,
+//     methods: ['GET', 'POST', 'PUT', 'DELETE']
+// }));
 
 app.use(cookieParser());
 
@@ -44,8 +44,9 @@ const ccustosRouter = require('./routes/ccustos');
 const grupoFormRoute = require("./routes/grupoForm");
 const funcionariosRouter = require("./routes/funcionarios");
 const plataformasRouter = require("./routes/plataformas");
-
-
+const cursosRoutes = require("./routes/cursos");
+const cargoRoutes = require("./routes/cargo");
+const pessoasRoutes = require("./routes/pessoas");
 
 
 // app.use("/usuarios", usuarioRoutes);
@@ -71,6 +72,9 @@ app.use('/ccustos', ccustosRouter);
 app.use("/api", grupoFormRoute);
 app.use("/api", funcionariosRouter);
 app.use("/api", plataformasRouter);
+app.use("/api", cursosRoutes);
+app.use("/api", cargoRoutes);
+app.use("/api", pessoasRoutes);
 
 
 const PORT = process.env.PORT || 8006;

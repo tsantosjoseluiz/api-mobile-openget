@@ -91,7 +91,8 @@ router.get('/centros-custo-gerente', async (req, res) => {
             codccusto,
             data_associacao DESC, ghistgercc_id DESC
         ) h ON cc.codccusto = h.codccusto
-        LEFT JOIN ggerente g ON h.idgerente = g.idgerente;
+        LEFT JOIN ggerente g ON h.idgerente = g.idgerente
+        ORDER BY cc.codccusto;
       `;
   
       const result = await pool.query(query);
