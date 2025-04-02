@@ -11,4 +11,4 @@ RUN npm i
 
 CMD ["node", "server.js"]
 
-EXPOSE 8006
+EXPOSE 8004
