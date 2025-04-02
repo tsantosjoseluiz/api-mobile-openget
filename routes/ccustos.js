@@ -3,66 +3,6 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../db');
 
-// Rota para inserir um novo registro em ghistgercc
-router.post('/gerenciacc', async (req, res) => {
-  const { codccusto, idgerente, data_associacao } = req.body;
-
-  // Verifica se todos os campos necessários foram fornecidos
-  if (!codccusto || !idgerente || !data_associacao) {
-    return res.status(400).json({ error: 'Todos os campos são obrigatórios: codccusto, idgerente, data_associacao' });
-  }
-
-  try {
-    const query = `
-      INSERT INTO ghistgercc (codccusto, idgerente, data_associacao)
-      VALUES ($1, $2, $3)
-      RETURNING ghistgercc_id
-    `;
-    const values = [codccusto, idgerente, data_associacao];
-
-    const result = await pool.query(query, values);
-    const newId = result.rows[0].ghistgercc_id;
-
-    res.status(201).json({ message: 'Registro inserido com sucesso', ghistgercc_id: newId });
-  } catch (error) {
-    console.error('Erro ao inserir registro:', error);
-    res.status(500).json({ error: 'Erro ao inserir registro' });
-  }
-});
-
-// Rota para atualizar o campo datavalidade de um centro de custo
-router.post('/atualizar-datavalidade', async (req, res) => {
-  const { codccusto, datavalidade } = req.body;
-
-  // Verifica se o campo codccusto foi fornecido (ele é obrigatório)
-  if (!codccusto) {
-      return res.status(400).json({ error: 'O campo codccusto é obrigatório.' });
-  }
-
-  try {
-      const query = `
-          UPDATE gccusto
-          SET datavalidade = $1
-          WHERE codccusto = $2
-          RETURNING codccusto, datavalidade
-      `;
-
-      // Se datavalidade não for enviado, defina como NULL
-      const values = [datavalidade || null, codccusto];
-
-      const result = await pool.query(query, values);
-
-      if (result.rowCount === 0) {
-          return res.status(404).json({ error: 'Centro de custo não encontrado.' });
-      }
-
-      res.status(200).json({ message: 'Data de validade atualizada com sucesso', centroCusto: result.rows[0] });
-  } catch (error) {
-      console.error('Erro ao atualizar data de validade:', error);
-      res.status(500).json({ error: 'Erro ao atualizar data de validade' });
-  }
-});
-
 
 // Rota para obter centros de custo com o gerente mais recente associado
 router.get('/centros-custo-gerente', async (req, res) => {

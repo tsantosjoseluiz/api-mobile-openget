@@ -1,4 +1,5 @@
 require("dotenv").config();
+console.log(process.env.URL_FRONTEND)
 const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
@@ -23,58 +24,35 @@ app.use(express.json());
 
 app.use(cors({
     origin: process.env.URL_FRONTEND,
-    methods: ['GET', 'POST', 'PUT', 'DELETE']
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+   credentials: true
 }));
 
 app.use(cookieParser());
 
 // Importando rotas
-const rptRoutes = require("./routes/rptRoutes");
-const usuarioRoutes = require("./routes/usuarioRoutes");
-const authRoutes = require("./routes/authRoutes");
-const glistarptRoutes = require("./routes/glistarptRoutes");
-const perfilRoutes = require("./routes/perfil");
-const sistemaRoutes = require("./routes/sistema");
-const permissaoRoutes = require("./routes/permissao");
-const recursosRoutes = require("./routes/recursos");
-const usuarioPerfilRoutes = require("./routes/usuarioPerfil");
-const relatorioRoutes = require("./routes/relatorioRoutes"); // Importa a rota do relatório
-const gerenteRouter = require('./routes/gerente');
 const ccustosRouter = require('./routes/ccustos');
-const grupoFormRoute = require("./routes/grupoForm");
 const funcionariosRouter = require("./routes/funcionarios");
-const plataformasRouter = require("./routes/plataformas");
-const cursosRoutes = require("./routes/cursos");
 const cargoRoutes = require("./routes/cargo");
 const pessoasRoutes = require("./routes/pessoas");
-
-
-// app.use("/usuarios", usuarioRoutes);
-// app.use("/auth", authRoutes);
-// app.use("/api", glistarptRoutes); // Define a base das rotas
-// app.use("/report", rptRoutes);
-
+const usuariosRouter = require("./routes/usuariosapp");
+const mascaraRouter = require("./routes/mascara");
+const tabelasformsRouter = require("./routes/tabelasforms");
+const dadosAppRouter = require("./routes/dados-app");
+const uploadRoutes = require("./routes/upload");
 
 
 
-app.use("/auth", authRoutes);
-app.use("/usuarios", usuarioRoutes);
-app.use("/report", rptRoutes); // Mover antes do "/api"
-app.use("/api", glistarptRoutes);
-app.use("/api/perfis", perfilRoutes);
-app.use("/api/sistemas", sistemaRoutes);
-app.use("/api/permissoes", permissaoRoutes);
-app.use("/api/recursos", recursosRoutes);
-app.use("/api/usuario-perfil", usuarioPerfilRoutes);
-app.use("/api/relatorio", relatorioRoutes); // Prefixo para a rota
-app.use('/gerente', gerenteRouter);
+//app.use("/auth", authRoutes);
 app.use('/ccustos', ccustosRouter);
-app.use("/api", grupoFormRoute);
 app.use("/api", funcionariosRouter);
-app.use("/api", plataformasRouter);
-app.use("/api", cursosRoutes);
 app.use("/api", cargoRoutes);
 app.use("/api", pessoasRoutes);
+app.use("/app/usuarios", usuariosRouter);
+app.use("/api", mascaraRouter);
+app.use("/app", tabelasformsRouter);
+app.use("/api", dadosAppRouter);
+app.use("/api", uploadRoutes);
 
 
 const PORT = process.env.PORT || 8006;

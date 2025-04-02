@@ -59,7 +59,6 @@ router.post("/cargos", async (req, res) => {
     }
   });
   
-
 // Excluir um cargo por codfunc
 router.delete("/cargos/:codfunc", async (req, res) => {
     const { codfunc } = req.params;
@@ -105,5 +104,17 @@ router.delete("/cargos/:codfunc", async (req, res) => {
     }
 });  
 
+// Rota para obter os dados da tabela pcargo
+router.get("/cargos", async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT codfunc, cargo, ativo FROM public.pcargo`
+    );
+    res.status(200).json(result.rows);
+  } catch (err) {
+    console.error("Erro ao buscar dados da tabela pcargo:", err.message);
+    res.status(500).json({ error: "Erro ao buscar os dados" });
+  }
+});
 
 module.exports = router;

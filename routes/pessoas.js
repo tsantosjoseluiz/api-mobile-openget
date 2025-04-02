@@ -28,4 +28,25 @@ router.get("/pfunc", async (req, res) => {
     }
 });
 
+// Rota para listar os dados da tabela pfunc
+router.get("/pfunc2", async (req, res) => {
+    try {
+      const result = await pool.query(`
+        SELECT 
+          chapa,
+          nome,
+          codfunc,
+          codsituacao,
+          codccusto
+        FROM pfunc
+      `);
+  
+      res.status(200).json(result.rows);
+    } catch (error) {
+      console.error("Erro ao listar os dados:", error.message);
+      res.status(500).json({ error: "Erro ao listar os dados" });
+    }
+  });
+
+
 module.exports = router;

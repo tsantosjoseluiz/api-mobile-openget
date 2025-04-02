@@ -6,7 +6,7 @@ const pool = require("../db");
 router.get("/funcionarios", async (req, res) => {
     try {
         const query = `
-            SELECT chapa, nome                   
+            SELECT chapa, nome, codfunc, codsituacao, codccusto                   
             FROM pfunc
             WHERE codsituacao IN ('A','F')
             ORDER BY nome ASC;
