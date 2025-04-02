@@ -19,14 +19,14 @@ const pool = new Pool({
 const app = express();
 app.use(express.json());
 
-//app.use(cors()); // Aceita requisições de qualquer origem
+app.use(cors()); // Aceita requisições de qualquer origem
 
 
-app.use(cors({
-    origin: process.env.URL_FRONTEND,
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-   credentials: true
-}));
+// app.use(cors({
+//     origin: process.env.URL_FRONTEND,
+//     methods: ['GET', 'POST', 'PUT', 'DELETE'],
+//    credentials: true
+// }));
 
 app.use(cookieParser());
 
