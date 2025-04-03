@@ -6,6 +6,7 @@ const cookieParser = require("cookie-parser");
 const { Pool } = require("pg");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const path = require("path"); // Importa o módulo path
 
 // Configuração do banco de dados
 const pool = new Pool({
@@ -20,15 +21,11 @@ const app = express();
 app.use(express.json());
 
 app.use(cors()); // Aceita requisições de qualquer origem
-
-
-// app.use(cors({
-//     origin: process.env.URL_FRONTEND,
-//     methods: ['GET', 'POST', 'PUT', 'DELETE'],
-//    credentials: true
-// }));
-
 app.use(cookieParser());
+
+// Middleware para servir arquivos estáticos da pasta "uploads"
+// Assim, arquivos salvos em "uploads/forms/..." estarão acessíveis via /uploads/forms/...
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // Importando rotas
 const ccustosRouter = require('./routes/ccustos');
@@ -41,8 +38,6 @@ const tabelasformsRouter = require("./routes/tabelasforms");
 const dadosAppRouter = require("./routes/dados-app");
 const uploadRoutes = require("./routes/upload");
 
-
-
 //app.use("/auth", authRoutes);
 app.use('/ccustos', ccustosRouter);
 app.use("/api", funcionariosRouter);
@@ -54,9 +49,9 @@ app.use("/app", tabelasformsRouter);
 app.use("/api", dadosAppRouter);
 app.use("/api", uploadRoutes);
 
-
-const PORT = process.env.PORT || 8006;
+const PORT = process.env.PORT || 8004;
 app.listen(PORT, () => {
     console.log(`Servidor rodando na porta ${PORT}`);
 });
+
 
