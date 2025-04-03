@@ -25,7 +25,9 @@ app.use(cookieParser());
 
 // Middleware para servir arquivos estáticos da pasta "uploads"
 // Assim, arquivos salvos em "uploads/forms/..." estarão acessíveis via /uploads/forms/...
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+//app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/uploads/forms", express.static(path.join(__dirname, "uploads", "forms")));
+
 
 // Importando rotas
 const ccustosRouter = require('./routes/ccustos');
