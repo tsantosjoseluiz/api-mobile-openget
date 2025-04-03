@@ -39,6 +39,7 @@ const mascaraRouter = require("./routes/mascara");
 const tabelasformsRouter = require("./routes/tabelasforms");
 const dadosAppRouter = require("./routes/dados-app");
 const uploadRoutes = require("./routes/upload");
+const downloadRouter = require("./routes/download");
 
 //app.use("/auth", authRoutes);
 app.use('/ccustos', ccustosRouter);
@@ -50,6 +51,7 @@ app.use("/api", mascaraRouter);
 app.use("/app", tabelasformsRouter);
 app.use("/api", dadosAppRouter);
 app.use("/api", uploadRoutes);
+app.use("/api", downloadRouter);
 
 const PORT = process.env.PORT || 8004;
 app.listen(PORT, () => {
