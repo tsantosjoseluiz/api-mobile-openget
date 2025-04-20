@@ -40,6 +40,7 @@ const tabelasformsRouter = require("./routes/tabelasforms");
 const dadosAppRouter = require("./routes/dados-app");
 const uploadRoutes = require("./routes/upload");
 const downloadRouter = require("./routes/download");
+const dadosFormulariosRouter = require("./routes/dadosFormularios");
 
 //app.use("/auth", authRoutes);
 app.use('/ccustos', ccustosRouter);
@@ -52,6 +53,7 @@ app.use("/app", tabelasformsRouter);
 app.use("/api", dadosAppRouter);
 app.use("/api", uploadRoutes);
 app.use("/api", downloadRouter);
+app.use("/api", dadosFormulariosRouter);
 
 const PORT = process.env.PORT || 8004;
 app.listen(PORT, () => {
